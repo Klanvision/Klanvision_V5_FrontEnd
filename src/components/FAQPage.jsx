@@ -96,6 +96,10 @@ const faqs = [
   {
     q: "How do we initiate a project with Klanvision?",
     a: "To start, simply submit a contact request or free consultation form on our website. Our solutions architects will reach out to you within 24 hours to schedule a discovery call, gather requirements, and compile a draft project specification and roadmap."
+  },
+  {
+    q: "Do you involve clients in the design and testing phases?",
+    a: "Yes, we prioritize transparent and collaborative development. We conduct regular milestone reviews, gather feedback after each sprint, and provide access to a staging environment so you can review and test the application as it progresses."
   }
 ];
 
