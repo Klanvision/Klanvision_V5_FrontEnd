@@ -92,6 +92,10 @@ const faqs = [
   {
     q: "What industries do you work with?",
     a: "We work with clients across various industries, delivering customized solutions tailored to specific business requirements."
+  },
+  {
+    q: "How do we initiate a project with Klanvision?",
+    a: "To start, simply submit a contact request or free consultation form on our website. Our solutions architects will reach out to you within 24 hours to schedule a discovery call, gather requirements, and compile a draft project specification and roadmap."
   }
 ];
 
