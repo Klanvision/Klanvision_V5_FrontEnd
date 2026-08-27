@@ -100,6 +100,10 @@ const faqs = [
   {
     q: "Do you involve clients in the design and testing phases?",
     a: "Yes, we prioritize transparent and collaborative development. We conduct regular milestone reviews, gather feedback after each sprint, and provide access to a staging environment so you can review and test the application as it progresses."
+  },
+  {
+    q: "Who owns the intellectual property (IP) of the software you build?",
+    a: "Upon final payment, full ownership of the custom code, designs, and intellectual property is transferred entirely to the client. We do not retain any rights to your proprietary software or product designs."
   }
 ];
 
