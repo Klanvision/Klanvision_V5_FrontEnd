@@ -1957,31 +1957,11 @@ export default function VerificationPortal({ certificateNumber }) {
 
             {/* Left */}
             <div style={{ flex: '1.5', minWidth: 300 }}>
-              <a href="/" style={{ display: 'inline-flex', alignItems: 'center', cursor: 'pointer', gap: 16, marginBottom: 15, textDecoration: 'none' }}>
-                <motion.img
-                  whileHover={{ scale: 1.05 }}
-                  src="/images/Transparent_Logo.png"
-                  alt="Klanvision Logo"
-                  style={{
-                    width: 90,
-                    height: 90,
-                    objectFit: 'contain',
-                    filter: 'drop-shadow(0 0 12px rgba(124, 58, 237, 0.5))'
-                  }}
-                />
-                <motion.img
-                  whileHover={{ scale: 1.02 }}
-                  src="/images/slogan.png"
-                  alt="Klanvision Slogan"
-                  style={{
-                    height: 50,
-                    width: 'auto',
-                    objectFit: 'contain'
-                  }}
-                />
-              </a>
-              <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.7)', lineHeight: 1.6, maxWidth: 320, marginBottom: 20 }}>
-                Certify Verification ensures the authenticity and integrity of every certificate.<br />Verify with confidence.
+              <div className="footer-logo-container" style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
+                <img src="/images/Transparent_Logo.png" alt="Klanvision Logo" style={{ height: 90, maxWidth: 300, objectFit: 'contain' }} />
+                <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.7)', lineHeight: 1.6, maxWidth: 260 }}>
+                  Certify Verification ensures the authenticity and integrity of every certificate.<br />Verify with confidence.
+                </div>
               </div>
             </div>
 

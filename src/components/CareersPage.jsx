@@ -601,7 +601,7 @@ export default function CareersPage() {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          style={{ maxWidth: 800, margin: '0 auto', padding: '60px 40px', background: 'var(--bg-surface)', borderRadius: 32, boxShadow: 'var(--card-shadow)', border: '1px solid var(--border-main)' }}
+          style={{ padding: '60px 40px', background: 'var(--bg-surface)', borderRadius: 32, boxShadow: 'var(--card-shadow)', border: '1px solid var(--border-main)' }}
         >
           <h2 style={{ fontWeight: 800, fontSize: 28, marginBottom: 12, color: 'var(--text-main)' }}>Don't see a perfect fit?</h2>
           <p style={{ color: 'var(--text-muted)', marginBottom: 32, fontSize: 16 }}>We are always looking for talented people. Send us your resume and we'll keep you in mind.</p>
