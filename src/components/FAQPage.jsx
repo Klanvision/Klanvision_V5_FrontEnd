@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Plus, Minus, ChevronLeft, X, CheckCircle, Send, Loader2, HelpCircle } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
 
@@ -91,10 +92,19 @@ const faqs = [
   {
     q: "What industries do you work with?",
     a: "We work with clients across various industries, delivering customized solutions tailored to specific business requirements."
+  },
+  {
+    q: "How do we initiate a project with Klanvision?",
+    a: "To start, simply submit a contact request or free consultation form on our website. Our solutions architects will reach out to you within 24 hours to schedule a discovery call, gather requirements, and compile a draft project specification and roadmap."
+  },
+  {
+    q: "Do you involve clients in the design and testing phases?",
+    a: "Yes, we prioritize transparent and collaborative development. We conduct regular milestone reviews, gather feedback after each sprint, and provide access to a staging environment so you can review and test the application as it progresses."
   }
 ];
 
 export default function FAQPage() {
+  const navigate = useNavigate();
   useSEO({
     title: 'Frequently Asked Questions | Klanvision Support',
     description: 'Find answers to common questions about Klanvision services, project timelines, pricing, NDAs, SLAs, tech stack, cloud migration and post-delivery support.',
@@ -104,8 +114,8 @@ export default function FAQPage() {
 
   const [openIndex, setOpenIndex] = useState(0);
 
-  // Question Modal State – Simplified strictly to question entry
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  // Question Form Inline State
+  const [showInlineForm, setShowInlineForm] = useState(false);
   const [question, setQuestion] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -130,7 +140,7 @@ export default function FAQPage() {
         },
         body: JSON.stringify({
           "Submitted Question": question.trim(),
-          "Source Page": "Klanvision FAQ Support Popup",
+          "Source Page": "Klanvision FAQ Support Form",
           _subject: `❓ New FAQ Question Submitted`,
           _template: 'table',
           _captcha: 'false',
@@ -150,14 +160,7 @@ export default function FAQPage() {
     }
   };
 
-  const closeModal = () => {
-    setIsModalOpen(false);
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setQuestion('');
-      setErrorMessage('');
-    }, 300);
-  };
+
 
   return (
     <div style={{ background: 'var(--bg-main)', minHeight: '100vh', paddingBottom: 80, position: 'relative' }}>
@@ -255,115 +258,50 @@ export default function FAQPage() {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          style={{ padding: '60px 40px', background: 'var(--bg-surface)', borderRadius: 32, boxShadow: 'var(--card-shadow)', border: '1px solid var(--border-main)' }}
+          style={{ maxWidth: 800, margin: '0 auto', padding: '60px 40px', background: 'var(--bg-surface)', borderRadius: 32, boxShadow: 'var(--card-shadow)', border: '1px solid var(--border-main)' }}
         >
           <h2 style={{ fontWeight: 800, fontSize: 28, marginBottom: 12, color: 'var(--text-main)' }}>Still have questions?</h2>
           <p style={{ color: 'var(--text-muted)', marginBottom: 32, fontSize: 16 }}>Can't find the answer you're looking for? Our support team is here to help.</p>
           
-          <button
-            type="button"
-            onClick={() => setIsModalOpen(true)}
-            className="btn-primary"
-            style={{ 
-              border: 'none', 
-              cursor: 'pointer', 
-              padding: '16px 40px', 
-              display: 'inline-flex', 
-              alignItems: 'center', 
-              gap: 10, 
-              fontSize: 16, 
-              fontWeight: 700 
-            }}
-          >
-            <HelpCircle size={20} />
-            Contact Support Team
-          </button>
-        </motion.div>
-      </section>
-
-      {/* ── Ask Question Support Modal (Simplified - Strictly Question Input) */}
-      <AnimatePresence>
-        {isModalOpen && (
-          <div 
-            style={{
-              position: 'fixed',
-              inset: 0,
-              zIndex: 9999,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: '16px',
-              backgroundColor: 'rgba(2, 6, 23, 0.75)',
-              backdropFilter: 'blur(8px)',
-              WebkitBackdropFilter: 'blur(8px)'
-            }}
-            onClick={closeModal}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
-              onClick={(e) => e.stopPropagation()}
-              style={{
-                width: '100%',
-                maxWidth: '520px',
-                background: 'var(--bg-surface)',
-                border: '1px solid var(--border-main)',
-                borderRadius: '24px',
-                padding: '32px',
-                boxShadow: '0 25px 60px rgba(0,0,0,0.5)',
-                position: 'relative',
-                overflow: 'hidden'
-              }}
-            >
-              {/* Close Button */}
-              <button
+          <AnimatePresence mode="wait">
+            {!showInlineForm ? (
+              <motion.button
+                key="btn"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
                 type="button"
-                onClick={closeModal}
-                style={{
-                  position: 'absolute',
-                  top: '20px',
-                  right: '20px',
-                  background: 'var(--bg-surface-soft)',
-                  border: '1px solid var(--border-main)',
-                  color: 'var(--text-muted)',
-                  width: '36px',
-                  height: '36px',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s'
+                onClick={() => setShowInlineForm(true)}
+                className="btn-primary"
+                style={{ 
+                  border: 'none', 
+                  cursor: 'pointer', 
+                  padding: '16px 40px', 
+                  display: 'inline-flex', 
+                  alignItems: 'center', 
+                  gap: 10, 
+                  fontSize: 16, 
+                  fontWeight: 700 
                 }}
               >
-                <X size={18} />
-              </button>
-
-              {!isSubmitted ? (
-                <div>
-                  {/* Modal Header */}
-                  <div style={{ marginBottom: '24px' }}>
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '50px', background: 'rgba(124, 58, 237, 0.1)', border: '1px solid rgba(124, 58, 237, 0.2)', color: '#A855F7', fontSize: '12px', fontWeight: 700, marginBottom: '12px' }}>
-                      <HelpCircle size={14} /> KLANVISION SUPPORT
-                    </div>
-                    <h3 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 6px 0' }}>
-                      Ask a Question
-                    </h3>
-                    <p style={{ fontSize: '14px', color: 'var(--text-muted)', margin: 0 }}>
-                      Type your question below and click submit. Our team will receive your query instantly.
-                    </p>
-                  </div>
-
-                  {errorMessage && (
-                    <div style={{ padding: '12px 16px', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.25)', color: '#EF4444', borderRadius: '12px', fontSize: '13px', fontWeight: 600, marginBottom: '20px' }}>
-                      {errorMessage}
-                    </div>
-                  )}
-
-                  {/* Form - Question Field Only */}
+                <HelpCircle size={20} />
+                Contact Support Team
+              </motion.button>
+            ) : (
+              <motion.div
+                key="form"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 15 }}
+                style={{ maxWidth: '500px', margin: '0 auto', textAlign: 'left' }}
+              >
+                {!isSubmitted ? (
                   <form onSubmit={handleSupportSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                    {errorMessage && (
+                      <div style={{ padding: '12px 16px', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.25)', color: '#EF4444', borderRadius: '12px', fontSize: '13px', fontWeight: 600 }}>
+                        {errorMessage}
+                      </div>
+                    )}
                     <div>
                       <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-main)', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                         Your Question <span style={{ color: '#EF4444' }}>*</span>
@@ -371,7 +309,7 @@ export default function FAQPage() {
                       <textarea
                         value={question}
                         onChange={(e) => setQuestion(e.target.value)}
-                        rows={5}
+                        rows={4}
                         placeholder="Enter your question or query here..."
                         required
                         style={{
@@ -384,95 +322,122 @@ export default function FAQPage() {
                           fontSize: '14.5px',
                           lineHeight: '1.6',
                           outline: 'none',
-                          resize: 'vertical'
+                          resize: 'none'
                         }}
                       />
                     </div>
 
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
+                    <div style={{ display: 'flex', gap: 12 }}>
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        style={{
+                          flex: 1,
+                          height: '50px',
+                          borderRadius: '14px',
+                          background: 'linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%)',
+                          color: 'white',
+                          border: 'none',
+                          fontSize: '15px',
+                          fontWeight: 700,
+                          cursor: isSubmitting ? 'not-allowed' : 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '8px',
+                          boxShadow: '0 8px 20px rgba(124, 58, 237, 0.35)',
+                          opacity: isSubmitting ? 0.7 : 1
+                        }}
+                      >
+                        {isSubmitting ? (
+                          <>
+                            <Loader2 size={18} className="animate-spin" /> Submitting...
+                          </>
+                        ) : (
+                          <>
+                            <Send size={18} /> Submit Question
+                          </>
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowInlineForm(false);
+                          setQuestion('');
+                          setErrorMessage('');
+                        }}
+                        style={{
+                          padding: '0 24px',
+                          height: '50px',
+                          borderRadius: '14px',
+                          background: 'var(--bg-surface-soft)',
+                          border: '1px solid var(--border-main)',
+                          color: 'var(--text-main)',
+                          fontSize: '15px',
+                          fontWeight: 700,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </form>
+                ) : (
+                  <div style={{ textAlign: 'center', padding: '20px 10px' }}>
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ type: 'spring', damping: 15, stiffness: 200 }}
                       style={{
-                        height: '50px',
-                        borderRadius: '14px',
-                        background: 'linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%)',
-                        color: 'white',
-                        border: 'none',
-                        fontSize: '15px',
-                        fontWeight: 700,
-                        cursor: isSubmitting ? 'not-allowed' : 'pointer',
+                        width: '72px',
+                        height: '72px',
+                        borderRadius: '50%',
+                        background: 'rgba(16, 185, 129, 0.15)',
+                        border: '1px solid rgba(16, 185, 129, 0.3)',
+                        color: '#10B981',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        gap: '8px',
-                        boxShadow: '0 8px 20px rgba(124, 58, 237, 0.35)',
-                        opacity: isSubmitting ? 0.7 : 1
+                        margin: '0 auto 20px auto'
                       }}
                     >
-                      {isSubmitting ? (
-                        <>
-                          <Loader2 size={18} className="animate-spin" /> Submitting...
-                        </>
-                      ) : (
-                        <>
-                          <Send size={18} /> Submit Question
-                        </>
-                      )}
+                      <CheckCircle size={36} />
+                    </motion.div>
+
+                    <h3 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '10px' }}>
+                      Question Submitted!
+                    </h3>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '14.5px', lineHeight: 1.6, marginBottom: '24px' }}>
+                      Thank you! Your question has been submitted successfully. Our support team will get back to you shortly.
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowInlineForm(false);
+                        setIsSubmitted(false);
+                        setQuestion('');
+                      }}
+                      style={{
+                        padding: '12px 32px',
+                        borderRadius: '12px',
+                        background: 'var(--bg-surface-soft)',
+                        border: '1px solid var(--border-main)',
+                        color: 'var(--text-main)',
+                        fontSize: '14px',
+                        fontWeight: 700,
+                        cursor: 'pointer'
+                      }}
+                    >
+                      Done
                     </button>
-                  </form>
-                </div>
-              ) : (
-                /* Success Screen */
-                <div style={{ textAlign: 'center', padding: '20px 10px' }}>
-                  <motion.div
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    transition={{ type: 'spring', damping: 15, stiffness: 200 }}
-                    style={{
-                      width: '72px',
-                      height: '72px',
-                      borderRadius: '50%',
-                      background: 'rgba(16, 185, 129, 0.15)',
-                      border: '1px solid rgba(16, 185, 129, 0.3)',
-                      color: '#10B981',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      margin: '0 auto 20px auto'
-                    }}
-                  >
-                    <CheckCircle size={36} />
-                  </motion.div>
-
-                  <h3 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '10px' }}>
-                    Question Submitted!
-                  </h3>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '15px', lineHeight: 1.6, marginBottom: '24px', maxWidth: '400px', margin: '0 auto 24px auto' }}>
-                    Thank you! Your question has been submitted successfully to our support team.
-                  </p>
-
-                  <button
-                    type="button"
-                    onClick={closeModal}
-                    style={{
-                      padding: '12px 32px',
-                      borderRadius: '12px',
-                      background: 'var(--bg-surface-soft)',
-                      border: '1px solid var(--border-main)',
-                      color: 'var(--text-main)',
-                      fontSize: '14px',
-                      fontWeight: 700,
-                      cursor: 'pointer'
-                    }}
-                  >
-                    Close Window
-                  </button>
-                </div>
-              )}
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+                  </div>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
+      </section>
     </div>
   );
 }

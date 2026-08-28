@@ -250,7 +250,6 @@ export default function ServicesPage() {
                   transition={{ duration: 0.4, delay: i * 0.05 }}
                   onMouseEnter={() => setHoveredIndex(i)}
                   onMouseLeave={() => setHoveredIndex(null)}
-                  onClick={() => window.location.href = c.link}
                   style={{
                     background: 'var(--bg-surface)',
                     border: '1px solid var(--border-main)',
@@ -263,8 +262,7 @@ export default function ServicesPage() {
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
-                    transform: hoveredIndex === i ? 'translateY(-6px)' : 'none',
-                    cursor: 'pointer'
+                    transform: hoveredIndex === i ? 'translateY(-6px)' : 'none'
                   }}
                 >
                   <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 4, background: c.color }} />
@@ -308,7 +306,10 @@ export default function ServicesPage() {
                         ))}
                       </div>
 
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 16 }}>
+                      <div 
+                        onClick={() => navigate(c.link)}
+                        style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 16, cursor: 'pointer', width: 'fit-content' }}
+                      >
                         <span style={{ color: c.color, fontWeight: 700, fontSize: 13, fontFamily: "'Poppins',sans-serif" }}>Learn More</span>
                         <motion.div
                           animate={{ x: hoveredIndex === i ? 6 : 0 }}
