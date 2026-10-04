@@ -141,11 +141,8 @@ export default function Navbar({ theme, toggleTheme }) {
         background: 'linear-gradient(90deg, #6366f1 0%, #a855f7 33%, #ec4899 66%, #f97316 100%)',
       }} />
 
-      {/* Nav Header – slides in from top, floats over the gradient bar at top:24 */}
-      <motion.header
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6 }}
+      {/* Nav Header – statically positioned over the gradient bar at top:24 */}
+      <header
         style={{
           position: 'fixed', top: 24, left: 0, right: 0, zIndex: 1001,
           padding: '0 24px',
@@ -384,7 +381,7 @@ export default function Navbar({ theme, toggleTheme }) {
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       {/* Mobile Dropdown Menu – animated height open/close */}
       <AnimatePresence>
