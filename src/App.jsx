@@ -325,7 +325,7 @@ function App() {
   // Only show loader on first home load of session
   const isHomePage = currentPath === '/' || currentPath === '/home';
   const hasShownSplash = typeof window !== 'undefined' && sessionStorage.getItem('klanvision_splash_shown') === 'true';
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(isHomePage && !hasShownSplash);
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('klanvision_theme') || 'dark';
   });
@@ -341,12 +341,16 @@ function App() {
     setTheme(prev => prev === 'light' ? 'dark' : 'light');
   };
 
-  // Skip loader for instant load as requested
+  // Show loader for 3 seconds on first load
   useEffect(() => {
-    if (!hasShownSplash) {
-      sessionStorage.setItem('klanvision_splash_shown', 'true');
+    if (loading) {
+      const timer = setTimeout(() => {
+        setLoading(false);
+        sessionStorage.setItem('klanvision_splash_shown', 'true');
+      }, 3000);
+      return () => clearTimeout(timer);
     }
-  }, [hasShownSplash]);
+  }, [loading]);
 
   // Auto-scroll to section ID when hash is present in URL (e.g. /#services)
   useEffect(() => {
