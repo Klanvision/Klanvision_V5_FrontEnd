@@ -1037,8 +1037,7 @@ export default function VerificationPortal({ certificateNumber }) {
         }
       }
 
-      // Wait 5 seconds to show the premium loading animation
-      await new Promise(resolve => setTimeout(resolve, 5000));
+      // Removed artificial 5-second delay for instant loading
       if (res && res.verified) {
         setData(res.certificate);
 
@@ -1061,7 +1060,7 @@ export default function VerificationPortal({ certificateNumber }) {
         speakText("We are unable to verify the certificate number you entered. Please check the certificate number and try again. Thank you.");
       }
     } catch (err) {
-      await new Promise(resolve => setTimeout(resolve, 5000));
+      // Removed artificial 5-second delay for instant loading
       setError(err.message || 'Certificate verification failed');
       speakText("We are unable to verify the certificate number you entered. Please check the certificate number and try again. Thank you.");
     } finally { setLoading(false); }
