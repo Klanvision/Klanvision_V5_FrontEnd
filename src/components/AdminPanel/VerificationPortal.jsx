@@ -1037,33 +1037,38 @@ export default function VerificationPortal({ certificateNumber }) {
         }
       }
 
-      // Removed artificial 5-second delay for instant loading
-      if (res && res.verified) {
-        setData(res.certificate);
+      // Added artificial 3-second delay for loading animations
+      setTimeout(() => {
+        if (res && res.verified) {
+          setData(res.certificate);
 
-        // Safely determine and set the active tab for the images based on the fetched data
-        if (res.certificate.is_custom && res.certificate.files) {
-          const files = res.certificate.files;
-          if (files.professional) setActiveImageTab('professional');
-          else if (files.participation) setActiveImageTab('participation');
-          else if (files.business) setActiveImageTab('business');
-          else if (files.apricate) setActiveImageTab('apricate');
-          else if (files.photo) setActiveImageTab('photo');
-          else setActiveImageTab('participation');
+          // Safely determine and set the active tab for the images based on the fetched data
+          if (res.certificate.is_custom && res.certificate.files) {
+            const files = res.certificate.files;
+            if (files.professional) setActiveImageTab('professional');
+            else if (files.participation) setActiveImageTab('participation');
+            else if (files.business) setActiveImageTab('business');
+            else if (files.apricate) setActiveImageTab('apricate');
+            else if (files.photo) setActiveImageTab('photo');
+            else setActiveImageTab('participation');
+          } else {
+            setActiveImageTab('participation');
+          }
+
+          speakText("Congratulations. Your certificate has been successfully verified and authenticated. Thank you for using the Klanvision Certificate Verification Portal.");
         } else {
-          setActiveImageTab('participation');
+          setError('Certificate invalid or not found');
+          speakText("We are unable to verify the certificate number you entered. Please check the certificate number and try again. Thank you.");
         }
-
-        speakText("Congratulations. Your certificate has been successfully verified and authenticated. Thank you for using the Klanvision Certificate Verification Portal.");
-      } else {
-        setError('Certificate invalid or not found');
-        speakText("We are unable to verify the certificate number you entered. Please check the certificate number and try again. Thank you.");
-      }
+        setLoading(false);
+      }, 3000);
     } catch (err) {
-      // Removed artificial 5-second delay for instant loading
-      setError(err.message || 'Certificate verification failed');
-      speakText("We are unable to verify the certificate number you entered. Please check the certificate number and try again. Thank you.");
-    } finally { setLoading(false); }
+      setTimeout(() => {
+        setError(err.message || 'Certificate verification failed');
+        speakText("We are unable to verify the certificate number you entered. Please check the certificate number and try again. Thank you.");
+        setLoading(false);
+      }, 3000);
+    }
   };
 
   const isVerified = !loading && !!data;
