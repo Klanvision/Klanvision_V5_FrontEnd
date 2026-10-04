@@ -341,13 +341,13 @@ function App() {
     setTheme(prev => prev === 'light' ? 'dark' : 'light');
   };
 
-  // Show loader for 5 seconds on first load
+  // Show loader for 3 seconds on first load
   useEffect(() => {
     if (loading) {
       const timer = setTimeout(() => {
         setLoading(false);
         sessionStorage.setItem('klanvision_splash_shown', 'true');
-      }, 5000);
+      }, 3000);
       return () => clearTimeout(timer);
     }
   }, [loading]);
