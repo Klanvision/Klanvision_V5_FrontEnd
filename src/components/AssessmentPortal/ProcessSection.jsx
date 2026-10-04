@@ -137,10 +137,10 @@ export default function ProcessSection() {
             {steps.map((step, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 1, y: 0, x: 0, scale: 1 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.15, duration: 0.6 }}
+                transition={{ duration: 0, delay: 0 }}
                 className={`flex flex-col items-center text-center p-8 rounded-3xl shadow-xl transition-all duration-300 hover:-translate-y-2 ${step.cardGlow} relative group`}
               >
                 {/* The isolated card background at -z-10 so the chain can pass IN FRONT of it */}

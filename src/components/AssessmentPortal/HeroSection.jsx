@@ -128,9 +128,9 @@ export default function HeroSection() {
           <div className="w-full lg:w-[48%] flex flex-col items-start">
 
             <motion.button
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 0, x: 0, scale: 1 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1 }}
+              transition={{ duration: 0 }}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="relative rounded-full overflow-hidden shadow-[0_0_20px_rgba(236,72,153,0.3)] mb-8"
@@ -143,9 +143,9 @@ export default function HeroSection() {
 
             {/* Main Heading */}
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 0, x: 0, scale: 1 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.1 }}
+              transition={{ duration: 0 }}
               className="font-[800] text-white tracking-tight mb-6"
               style={{ fontSize: 'clamp(2rem, 4vw, 4rem)', lineHeight: 1.1, filter: 'drop-shadow(0 0 30px rgba(255,255,255,0.1))' }}
             >
@@ -157,9 +157,9 @@ export default function HeroSection() {
 
             {/* Description */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 0, x: 0, scale: 1 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.2 }}
+              transition={{ duration: 0 }}
               className="font-[400] text-[#B8C2D6] mb-12"
               style={{ maxWidth: 480, fontSize: 'clamp(0.8rem, 0.9vw, 0.95rem)', lineHeight: '1.8' }}
             >
@@ -168,9 +168,9 @@ export default function HeroSection() {
 
             {/* Feature List */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 0, x: 0, scale: 1 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.3 }}
+              transition={{ duration: 0 }}
               className="space-y-5 mb-14"
             >
               {[
@@ -202,9 +202,9 @@ export default function HeroSection() {
               ].map((stat, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 1, y: 0, x: 0, scale: 1 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1, delay: 0.4 + (i * 0.1) }}
+                  transition={{ duration: 0, delay: 0 }}
                   whileHover={{ y: -5 }}
                   className="relative group h-full"
                 >
@@ -241,9 +241,9 @@ export default function HeroSection() {
           {/* RIGHT COLUMN (55%) */}
           <div className="w-full lg:w-[55%] flex justify-end">
             <motion.div
-              initial={{ opacity: 0, x: 40 }}
+              initial={{ opacity: 1, y: 0, x: 0, scale: 1 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1, delay: 0.3 }}
+              transition={{ duration: 0 }}
               className="relative w-full max-w-[540px] h-full flex flex-col"
             >
               {/* Thin Outer Glowing Gradient Border */}
@@ -313,7 +313,7 @@ export default function HeroSection() {
                       <AnimatePresence>
                         {error && (
                           <motion.div 
-                            initial={{ opacity: 0, y: -10, height: 0 }}
+                            initial={{ opacity: 1, y: 0, x: 0, scale: 1 }}
                             animate={{ opacity: 1, y: 0, height: 'auto' }}
                             exit={{ opacity: 0, y: -10, height: 0 }}
                             className="flex items-center gap-2 text-red-400 bg-red-500/10 border border-red-500/20 px-4 py-2.5 rounded-lg text-[13.5px] font-[500] shadow-[0_0_15px_rgba(239,68,68,0.15)]"

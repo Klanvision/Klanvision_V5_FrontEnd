@@ -453,7 +453,7 @@ function AnimatedShield({ verified, invalid }) {
             <ellipse cx="78" cy="73" rx="5" ry="3" transform="rotate(20 78 73)" />
           </g>
           {verified ? (
-            <motion.path initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.7 }}
+            <motion.path initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0 }}
               d="M30 52 L42 64 L62 42" stroke="#F0D060" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" filter="url(#asGlow)" />
           ) : invalid ? (
             <><line x1="32" y1="40" x2="58" y2="66" stroke="#EF4444" strokeWidth="5" strokeLinecap="round" />
@@ -557,7 +557,7 @@ function TrustBadge({ icon: Icon, imgSrc, imgAnim = 'spin', title, desc, delay, 
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 1, y: 0, x: 0, scale: 1 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       whileHover={{
@@ -1124,7 +1124,7 @@ export default function VerificationPortal({ certificateNumber }) {
           <AnimatePresence>
             {isPlayingAudio && (
               <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
+                initial={{ opacity: 1, y: 0, x: 0, scale: 1 }}
                 animate={{ opacity: [0.3, 0.8, 0.3], scale: [1, 1.4, 1] }}
                 exit={{ opacity: 0, scale: 0.8 }}
                 transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
@@ -1165,9 +1165,9 @@ export default function VerificationPortal({ certificateNumber }) {
 
         {/* ── TOP HEADER ── */}
         <motion.div
-          initial={{ opacity: 0, y: -18 }}
+          initial={{ opacity: 1, y: 0, x: 0, scale: 1 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65 }}
+          transition={{ duration: 0 }}
           className="verify-header-motion"
           style={{
             display: 'flex', justifyContent: 'space-between', alignItems: 'center',
@@ -1200,9 +1200,9 @@ export default function VerificationPortal({ certificateNumber }) {
         {/* ── MAIN TITLE ── */}
         <div className="verify-title-area" style={{ textAlign: 'center', padding: '0 24px', maxWidth: 1100, margin: '-170px auto 0', position: 'relative', zIndex: 1 }}>
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 1, y: 0, x: 0, scale: 1 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.6 }}
+            transition={{ duration: 0 }}
             style={{ display: 'flex', justifyContent: 'center', width: '100%', marginBottom: '-230px', marginTop: '200px', position: 'relative', zIndex: 2 }}
           >
             <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -1240,9 +1240,9 @@ export default function VerificationPortal({ certificateNumber }) {
             </div>
           </motion.div>
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 1, y: 0, x: 0, scale: 1 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.18, duration: 0.75 }}
+            transition={{ duration: 0 }}
             style={{ display: 'flex', justifyContent: 'center', width: '100%' }}
           >
             <img
@@ -1255,9 +1255,9 @@ export default function VerificationPortal({ certificateNumber }) {
 
         {/* ── GLASSMORPHISM SEARCH PANEL ── */}
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
+          initial={{ opacity: 1, y: 0, x: 0, scale: 1 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.56, duration: 0.65 }}
+          transition={{ duration: 0 }}
           className="verify-search-panel"
           style={{ padding: '0px 24px 56px', maxWidth: 1200, margin: '-200px auto 0', position: 'relative', zIndex: 10 }}
         >
@@ -1383,8 +1383,8 @@ export default function VerificationPortal({ certificateNumber }) {
           <AnimatePresence mode="wait">
             {loading && (
               <motion.div key="loader"
-                initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.5 }}
+                initial={{ opacity: 1, y: 0, x: 0, scale: 1 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0 }}
                 style={{ width: '100%', position: 'relative', zIndex: 10, background: 'radial-gradient(circle at center, rgba(10,20,30,0.8) 0%, rgba(2,6,15,0) 80%)' }}
               >
                 <PremiumImageLoader />
@@ -1393,8 +1393,8 @@ export default function VerificationPortal({ certificateNumber }) {
 
             {isVerified && (
               <motion.div key="result"
-                initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                transition={{ duration: 0.65 }}
+                initial={{ opacity: 1, y: 0, x: 0, scale: 1 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                transition={{ duration: 0 }}
                 style={{ maxWidth: 1200, margin: '0 auto 52px', padding: '0 24px' }}
               >
                 <div className="verify-result-card" style={{
@@ -1454,7 +1454,7 @@ export default function VerificationPortal({ certificateNumber }) {
                       <img src="/images/shield.png" alt="Valid Shield" style={{ width: '100%', height: '100%', objectFit: 'contain', filter: 'drop-shadow(0 0 25px rgba(74,222,128,0.5))', transform: 'scale(3.5)', zIndex: 1, position: 'relative' }} />
                     </div>
                     <div className="verify-valid-text" style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                      <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
+                      <motion.div initial={{ opacity: 1, y: 0, x: 0, scale: 1 }} animate={{ opacity: 1, y: 0 }}
                         style={{
                           display: 'inline-flex', alignItems: 'center', gap: 8, marginBottom: 16,
                           background: 'rgba(74,222,128,0.12)', padding: '8px 16px', borderRadius: 20,
@@ -1466,17 +1466,17 @@ export default function VerificationPortal({ certificateNumber }) {
                         <span style={{ fontSize: 12, fontWeight: 700, color: '#fff', letterSpacing: '1px' }}>VERIFICATION RESULT</span>
                       </motion.div>
 
-                      <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }} className="verify-valid-heading-row">
+                      <motion.div initial={{ opacity: 1, y: 0, x: 0, scale: 1 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0 }} className="verify-valid-heading-row">
                         <span className="verify-valid-heading" style={{ fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: 600, color: '#4ade80', marginRight: 12, fontFamily: "Georgia, 'Times New Roman', serif" }}>VALID</span>
                         <span className="verify-valid-heading" style={{ fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: 600, color: 'white', fontFamily: "Georgia, 'Times New Roman', serif" }}>CERTIFICATE</span>
                       </motion.div>
 
-                      <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }}
+                      <motion.p initial={{ opacity: 1, y: 0, x: 0, scale: 1 }} animate={{ opacity: 1 }} transition={{ duration: 0 }}
                         style={{ fontSize: 17, color: 'rgba(255,255,255,0.8)', marginTop: 12, marginBottom: 36, lineHeight: 1.5 }}>
                         This certificate is authentic, valid and issued by<br />an authorized institution.
                       </motion.p>
 
-                      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
+                      <motion.div initial={{ opacity: 1, y: 0, x: 0, scale: 1 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0 }}
                         className="verify-meta-strip"
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: 16, flex: 1 }}>
@@ -1541,7 +1541,7 @@ export default function VerificationPortal({ certificateNumber }) {
                   </div>
                 </div>
 
-                <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.28 }}>
+                <motion.div initial={{ opacity: 1, y: 0, x: 0, scale: 1 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0 }}>
                   <div style={{
                     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20,
                     marginBottom: 32, width: '100%'
@@ -1625,7 +1625,7 @@ export default function VerificationPortal({ certificateNumber }) {
                       }}>
                         <motion.div
                           layout
-                          transition={{ duration: 0.3 }}
+                          transition={{ duration: 0 }}
                           style={{
                             borderRadius: 13, overflow: 'hidden',
                             width: '100%',
@@ -1642,7 +1642,7 @@ export default function VerificationPortal({ certificateNumber }) {
                                     key="pending-verification"
                                     initial={false}
                                     animate={{ opacity: 1, scale: 1, zIndex: 10 }}
-                                    transition={{ duration: 0.3 }}
+                                    transition={{ duration: 0 }}
                                     src="/images/Pending_Verification.png"
                                     alt="Pending Verification"
                                     style={{
@@ -1673,7 +1673,7 @@ export default function VerificationPortal({ certificateNumber }) {
                                       scale: isActive ? 1 : 0.95,
                                       zIndex: isActive ? 10 : 1
                                     }}
-                                    transition={{ duration: 0.3 }}
+                                    transition={{ duration: 0 }}
                                     src={
                                       mockData.is_custom
                                         ? `${API_BASE_URL}/certifications/${mockData.id}/document/${tabId}?v=2`
@@ -1788,7 +1788,7 @@ export default function VerificationPortal({ certificateNumber }) {
                 </motion.div>
 
                 {certificateNumber && (
-                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }}
+                  <motion.div initial={{ opacity: 1, y: 0, x: 0, scale: 1 }} animate={{ opacity: 1 }} transition={{ duration: 0 }}
                     style={{ textAlign: 'center', marginTop: 24 }}>
                     <button onClick={() => window.location.href = '/verify'}
                       style={{ background: 'none', border: '1px solid rgba(201,168,76,0.3)', color: '#C9A84C', padding: '10px 26px', borderRadius: 30, cursor: 'pointer', fontSize: 13, fontWeight: 700 }}>
@@ -1801,7 +1801,7 @@ export default function VerificationPortal({ certificateNumber }) {
 
             {isInvalid && (
               <motion.div key="error"
-                initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
+                initial={{ opacity: 1, y: 0, x: 0, scale: 1 }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 exit={{ opacity: 0, y: -20, filter: 'blur(10px)' }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
@@ -1884,7 +1884,7 @@ export default function VerificationPortal({ certificateNumber }) {
 
                 {/* Buttons Over the Image */}
                 <motion.div
-                  initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
+                  initial={{ opacity: 1, y: 0, x: 0, scale: 1 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0 }}
                   style={{ position: 'absolute', bottom: 20, left: 50, zIndex: 20, textAlign: 'left' }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -1922,7 +1922,7 @@ export default function VerificationPortal({ certificateNumber }) {
             TRUST BADGES
         ══════════════════════════════════════════════ */}
         <motion.div
-          initial={{ opacity: 0, y: 36 }}
+          initial={{ opacity: 1, y: 0, x: 0, scale: 1 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           style={{ maxWidth: 1200, margin: '16px auto 64px', padding: '0 24px' }}

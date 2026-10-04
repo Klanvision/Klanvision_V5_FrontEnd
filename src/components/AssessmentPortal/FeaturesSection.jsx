@@ -56,10 +56,10 @@ export default function FeaturesSection() {
           {features.map((feat, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 1, y: 0, x: 0, scale: 1 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.6 }}
+              transition={{ duration: 0, delay: 0 }}
               className={`bg-[#0B1021] border border-white/5 p-8 rounded-3xl shadow-xl transition-all duration-300 hover:-translate-y-2 ${feat.cardGlow}`}
             >
               <div className="flex justify-center mb-8">
