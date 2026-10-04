@@ -7,6 +7,7 @@ import {
   GraduationCap, Award, MapPin, Calendar, Menu, Mail, 
   ShieldCheck, FileCode, CheckCircle, ChevronRight, Bookmark
 } from 'lucide-react';
+import CandidateDashboardSkeleton from './CandidateDashboardSkeleton';
 
 export default function CandidateDashboard() {
   const navigate = useNavigate();
@@ -40,17 +41,7 @@ export default function CandidateDashboard() {
     navigate('/candidate-login');
   };
 
-  if (loading) {
-    return (
-      <div style={{ height: '100vh', background: '#0F172A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <motion.div 
-          animate={{ rotate: 360 }} 
-          transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-          style={{ width: 40, height: 40, border: '4px solid rgba(255,255,255,0.1)', borderTop: '4px solid #6366F1', borderRadius: '50%' }}
-        />
-      </div>
-    );
-  }
+  if (loading) return <CandidateDashboardSkeleton />;
 
   return (
     <div style={{ minHeight: '100vh', background: '#F8FAFC', display: 'flex', fontFamily: "'Inter', sans-serif" }}>

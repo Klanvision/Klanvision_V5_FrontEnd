@@ -28,6 +28,7 @@ import { Header } from "./Header";
 import { Sidebar } from "./Sidebar";
 import { QuestionView } from "./QuestionView";
 import { Footer } from "./Footer";
+import TestEngineSkeleton from "./TestEngineSkeleton";
 import { Instructions } from "./Instructions";
 import { FinalSubmission } from "./FinalSubmission";
 import { ThankYouDashboard } from "./ThankYouDashboard";
@@ -1042,55 +1043,7 @@ export default function Engine({ testId: propTestId }) {
     return `${h > 0 ? h.toString().padStart(2, "0") + ":" : ""}${m.toString().padStart(2, "0")}:${sec.toString().padStart(2, "0")}`;
   };
 
-  if (loading) return (
-    <div className="flex h-screen flex-col items-center justify-center bg-[#020512] text-white font-sans relative overflow-hidden select-none">
-      {/* Background glow effects */}
-      <div className="absolute inset-0 pointer-events-none z-0">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.12)_0%,#020512_100%)]" />
-        <div className="absolute top-[30%] left-[30%] w-[40vw] h-[40vw] bg-purple-600/10 rounded-full blur-[120px] animate-pulse" />
-      </div>
-
-      <div className="relative z-10 flex flex-col items-center gap-10">
-        {/* Glowing concentric rings surrounding the logo */}
-        <div className="relative w-44 h-44 flex items-center justify-center">
-          {/* Inner pulsating glow */}
-          <div className="absolute inset-4 rounded-full bg-purple-500/15 blur-md animate-pulse" />
-          
-          {/* Outer dashed spinning ring */}
-          <div className="absolute inset-0 rounded-full border-2 border-dashed border-indigo-500/40 animate-[spin_15s_linear_infinite]" />
-          
-          {/* Middle counter-spinning ring */}
-          <div className="absolute inset-2.5 rounded-full border border-purple-500/30 border-t-purple-400/80 animate-[spin_6s_linear_infinite_reverse]" />
-          
-          {/* Inner spinning gradient ring */}
-          <div className="absolute inset-5 rounded-full border-2 border-transparent border-l-[#00F2FE] border-r-[#7C3AED] animate-[spin_2.5s_linear_infinite]" />
-
-          {/* Logo in the very center */}
-          <img
-            src="/images/Transparent_Logo.png"
-            alt="Klanvision Logo"
-            className="w-[90px] h-[90px] object-contain drop-shadow-[0_0_15px_rgba(124,58,237,0.65)] relative z-10 hover:scale-105 transition-transform duration-300"
-          />
-        </div>
-
-        <div className="text-center space-y-2.5">
-          <p className="text-[15px] font-black uppercase tracking-[0.25em] bg-gradient-to-r from-white via-slate-200 to-indigo-300 bg-clip-text text-transparent font-['Outfit']">
-            Securing Session
-          </p>
-          <div className="flex items-center justify-center gap-1.5 text-xs text-slate-400 font-semibold mt-0.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-            <span>Establishing proctoring parameters...</span>
-          </div>
-        </div>
-      </div>
-
-      <div className="absolute bottom-10 text-center z-10">
-        <p className="text-[11px] text-slate-500 uppercase tracking-[0.2em] font-extrabold">
-          KV Exam Portal &nbsp;·&nbsp; Secure Testing System
-        </p>
-      </div>
-    </div>
-  );
+  if (loading) return <TestEngineSkeleton />;
   /* ─── STEP 1-3: REDESIGNED SETUP WIZARD ─── */
   if (setupStep === "details" || setupStep === "system_check" || setupStep === "instructions") {
     const passedCount =
