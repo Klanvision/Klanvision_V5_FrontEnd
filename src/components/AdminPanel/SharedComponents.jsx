@@ -113,6 +113,7 @@ export const hasTabPermission = (user, tabId) => {
     projects:   'Projects',
     internship: 'Certification',
     exams:      'Exams',
+    careers:    'Careers',
     blogs:      'Blogs',
     settings:   'Settings',
     activity:   'Activity Log',
@@ -162,6 +163,7 @@ export const hasWritePermission = (user, tabId) => {
     projects:   'Projects',
     internship: 'Certification',
     exams:      'Exams',
+    careers:    'Careers',
     blogs:      'Blogs',
     settings:   'Settings',
     activity:   'Activity Log',
@@ -230,7 +232,7 @@ export function UnauthorizedView() {
 }
 
 export function SearchCommander({ activeTab, query, setQuery, userRoleFilter, setUserRoleFilter, projectStatusFilter, setProjectStatusFilter, blogCategoryFilter, setBlogCategoryFilter }) {
-  if (activeTab === 'dashboard' || activeTab === 'settings' || activeTab === 'activity' || activeTab === 'internship') return null;
+  if (activeTab === 'dashboard' || activeTab === 'settings' || activeTab === 'activity' || activeTab === 'internship' || activeTab === 'careers') return null;
 
   const filters = {
     users: ['All', 'Admin', 'Editor', 'Viewer', 'Developer'],

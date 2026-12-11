@@ -8,7 +8,7 @@ import {
   Settings, LogOut, Search, Bell, Plus,
   Mail, ShieldCheck, Shield, UserPlus, LayoutPanelLeft,
   Activity, Zap, Rocket, Check, X, Lock, Eye,
-  EyeOff, Upload, GraduationCap, ArrowLeft
+  EyeOff, Upload, GraduationCap, ArrowLeft, Briefcase
 } from 'lucide-react';
 
 import {
@@ -29,6 +29,7 @@ import SettingsView from './SettingsView';
 import ActivityView from './ActivityView';
 import ExamsView from './ExamsView';
 import CertificationModule from './CertificationModule';
+import CareersView from './CareersView';
 
 const navItems = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, gradient: 'linear-gradient(135deg, #6366F1, #818CF8)' },
@@ -36,6 +37,7 @@ const navItems = [
   { id: 'projects', label: 'Projects', icon: LayoutPanelLeft, gradient: 'linear-gradient(135deg, #7C3AED, #A78BFA)', sub: ['All Projects', 'Delivered Projects', 'Future Projects'] },
   { id: 'exams', label: 'Examination', icon: GraduationCap, gradient: 'linear-gradient(135deg, #8B5CF6, #A78BFA)' },
   { id: 'internship', label: 'Certification', icon: ShieldCheck, gradient: 'linear-gradient(135deg, #10B981, #34D399)' },
+  { id: 'careers', label: 'Applications', icon: Briefcase, gradient: 'linear-gradient(135deg, #0EA5E9, #38BDF8)' },
   { id: 'blogs', label: 'Blogs', icon: FileText, gradient: 'linear-gradient(135deg, #F59E0B, #FBBF24)' },
   { id: 'settings', label: 'Settings', icon: Settings, gradient: 'linear-gradient(135deg, #64748B, #94A3B8)' },
   { id: 'activity', label: 'Activity Log', icon: Activity, gradient: 'linear-gradient(135deg, #3B82F6, #60A5FA)' },
@@ -1093,6 +1095,7 @@ export default function AdminPanel() {
                     { icon: LayoutDashboard, label: 'Go to Dashboard', tab: 'dashboard' },
                     { icon: Users, label: 'Manage Team', tab: 'users' },
                     { icon: LayoutPanelLeft, label: 'View Projects', tab: 'projects' },
+                    { icon: Briefcase, label: 'Candidate Applications', tab: 'careers' },
                     { icon: FileText, label: 'Edit Blogs', tab: 'blogs' },
                     { icon: Activity, label: 'System Audit', tab: 'activity' }
                   ].filter(item => hasTabPermission(currentUser, item.tab) && item.label.toLowerCase().includes(commandQuery.toLowerCase())).map((item) => (
@@ -1235,6 +1238,11 @@ export default function AdminPanel() {
             {activeTab === 'internship' && (
               hasTabPermission(currentUser, 'internship') ? (
                 <CertificationModule currentUser={currentUser} addActivity={addActivity} canEdit={hasWritePermission(currentUser, 'internship')} />
+              ) : <UnauthorizedView />
+            )}
+            {activeTab === 'careers' && (
+              hasTabPermission(currentUser, 'careers') ? (
+                <CareersView triggerToast={triggerToast} canEdit={hasWritePermission(currentUser, 'careers')} addActivity={addActivity} currentUser={currentUser} />
               ) : <UnauthorizedView />
             )}
           </AnimatePresence>

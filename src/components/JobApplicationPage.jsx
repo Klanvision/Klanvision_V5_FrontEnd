@@ -5,6 +5,7 @@ import { api } from '../utils/api';
 
 export default function JobApplicationPage() {
   const [jobTitle, setJobTitle] = useState('');
+  const [jobType, setJobType] = useState('');
   const [form, setForm] = useState({
     name: '',
     dob: '',
@@ -22,10 +23,11 @@ export default function JobApplicationPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  // Get job title from URL query params
+  // Get job title & type from URL query params
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setJobTitle(params.get('job') || 'General Application');
+    setJobType(params.get('type') || '');
   }, []);
 
   const handleChange = (e) => {
@@ -223,6 +225,11 @@ export default function JobApplicationPage() {
             <h1 style={{ fontSize: 'clamp(28px, 4vw, 42px)', fontWeight: 900, marginBottom: 12 }}>
               Apply for <span className="gradient-text">{jobTitle}</span>
             </h1>
+            {jobType && (
+              <span style={{ display: 'inline-block', marginBottom: 12, padding: '4px 12px', borderRadius: 999, background: 'rgba(168, 85, 247, 0.2)', border: '1px solid rgba(168, 85, 247, 0.4)', color: '#E9D5FF', fontSize: 12, fontWeight: 700 }}>
+                {jobType}
+              </span>
+            )}
             <p style={{ color: '#9CA3AF', fontSize: 16, maxWidth: 600 }}>
               Take the first step towards a rewarding career at Klanvision. Fill out the details below carefully.
             </p>

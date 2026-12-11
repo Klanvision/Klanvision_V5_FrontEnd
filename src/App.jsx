@@ -33,6 +33,7 @@ import ResetPassword from './components/AdminPanel/ResetPassword';
 import AssessmentPortal from './components/AssessmentPortal';
 import Engine from './components/TestEngine/Engine';
 import VerificationPortal from './components/AdminPanel/VerificationPortal';
+import PublicDocumentPage from './components/PublicDocumentPage';
 import FAQPage from './components/FAQPage';
 import RefundPolicyPage from './components/RefundPolicyPage';
 import PrivacyPolicyPage from './components/PrivacyPolicyPage';
@@ -390,6 +391,10 @@ function App() {
   if (currentPath === '/verify' || currentPath === '/verify/' || currentPath === '/verify-certificate' || currentPath.startsWith('/verify/')) {
     const certNum = currentPath.startsWith('/verify/') ? currentPath.substring(8) : '';
     return <VerificationPortal certificateNumber={certNum} />;
+  }
+  if (currentPath.startsWith('/docs/')) {
+    const shareToken = currentPath.substring(6).split('/')[0];
+    return <PublicDocumentPage shareToken={shareToken} />;
   }
 
   return (

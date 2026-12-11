@@ -307,5 +307,90 @@ export const api = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
-    })
+    }),
+
+    // Centralized Documentation Management
+    getDocumentCategories: () => fetchWithAuth(`${API_BASE_URL}/document-categories`),
+    getDocuments: (filters = {}) => {
+        const params = new URLSearchParams();
+        if (filters.search) params.set('search', filters.search);
+        if (filters.categoryId && filters.categoryId !== 'All') params.set('categoryId', filters.categoryId);
+        if (filters.status && filters.status !== 'All') params.set('status', filters.status);
+        const qs = params.toString();
+        return fetchWithAuth(`${API_BASE_URL}/documents${qs ? `?${qs}` : ''}`);
+    },
+    getDocumentById: (id) => fetchWithAuth(`${API_BASE_URL}/documents/${id}`),
+    uploadDocument: (data) => {
+        const isFormData = typeof FormData !== 'undefined' && data instanceof FormData;
+        return fetchWithAuth(`${API_BASE_URL}/documents`, {
+            method: 'POST',
+            headers: isFormData ? {} : { 'Content-Type': 'application/json' },
+            body: isFormData ? data : JSON.stringify(data)
+        });
+    },
+    updateDocument: (id, data) => {
+        const isFormData = typeof FormData !== 'undefined' && data instanceof FormData;
+        return fetchWithAuth(`${API_BASE_URL}/documents/${id}`, {
+            method: 'PUT',
+            headers: isFormData ? {} : { 'Content-Type': 'application/json' },
+            body: isFormData ? data : JSON.stringify(data)
+        });
+    },
+    archiveDocument: (id) => fetchWithAuth(`${API_BASE_URL}/documents/${id}/archive`, { method: 'POST' }),
+    deleteDocument: (id, force = false) => fetchWithAuth(`${API_BASE_URL}/documents/${id}${force ? '?force=true' : ''}`, { method: 'DELETE' }),
+    getDocumentDownloadUrl: (id, version = null) => `${API_BASE_URL}/documents/${id}/download${version ? `?version=${version}` : ''}`,
+
+    // Document Assignments & Applications Integration
+    assignDocument: (data) => fetchWithAuth(`${API_BASE_URL}/documents/assign`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    }),
+    bulkAssignDocuments: (data) => fetchWithAuth(`${API_BASE_URL}/documents/bulk-assign`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    }),
+    getApplicationDocuments: (applicationId) => fetchWithAuth(`${API_BASE_URL}/applications/${applicationId}/documents`),
+    getDocumentAssignments: (documentId) => fetchWithAuth(`${API_BASE_URL}/documents/${documentId}/assignments`),
+    getAllDocumentAssignments: (filters = {}) => {
+        const params = new URLSearchParams();
+        if (filters.search) params.set('search', filters.search);
+        if (filters.status && filters.status !== 'All') params.set('status', filters.status);
+        if (filters.documentId) params.set('documentId', filters.documentId);
+        if (filters.applicationId) params.set('applicationId', filters.applicationId);
+        const qs = params.toString();
+        return fetchWithAuth(`${API_BASE_URL}/document-assignments${qs ? `?${qs}` : ''}`);
+    },
+    updateAssignmentStatus: (assignmentId, data) => fetchWithAuth(`${API_BASE_URL}/document-assignments/${assignmentId}/status`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    }),
+    submitCandidateDocument: (assignmentId, formData, candidateEmail = '') => fetch(`${API_BASE_URL}/document-assignments/${assignmentId}/submit`, {
+        method: 'POST',
+        headers: candidateEmail ? { 'X-Candidate-Email': candidateEmail } : {},
+        body: formData
+    }).then(handleResponse),
+    reviewDocumentSubmission: (assignmentId, data) => fetchWithAuth(`${API_BASE_URL}/document-assignments/${assignmentId}/review`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    }),
+    getSubmissionDownloadUrl: (assignmentId) => `${API_BASE_URL}/document-assignments/${assignmentId}/submission/download`,
+    getDocumentActivity: (documentId = null, applicationId = null) => {
+        if (documentId) return fetchWithAuth(`${API_BASE_URL}/documents/${documentId}/activity`);
+        const qs = applicationId ? `?applicationId=${applicationId}` : '';
+        return fetchWithAuth(`${API_BASE_URL}/document-activity${qs}`);
+    },
+    getCandidateDocuments: (email) => fetch(`${API_BASE_URL}/candidate/documents?email=${encodeURIComponent(email)}`, {
+        headers: { 'X-Candidate-Email': email }
+    }).then(handleResponse),
+    getCandidateNotifications: (email) => fetch(`${API_BASE_URL}/notifications?email=${encodeURIComponent(email)}`).then(handleResponse),
+    markNotificationRead: (id) => fetch(`${API_BASE_URL}/notifications/${id}/read`, { method: 'PUT' }).then(handleResponse),
+
+    // Public Shareable Document Pages
+    getPublicDocument: (token) => fetch(`${API_BASE_URL}/public/documents/${encodeURIComponent(token)}`).then(handleResponse),
+    getPublicDocumentDownloadUrl: (token, attachmentId = null) =>
+        `${API_BASE_URL}/public/documents/${encodeURIComponent(token)}/download${attachmentId ? `?attachmentId=${attachmentId}` : ''}`
 };
