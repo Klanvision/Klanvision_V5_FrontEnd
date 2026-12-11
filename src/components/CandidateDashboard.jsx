@@ -5,9 +5,10 @@ import {
   User, Briefcase, FileText, Settings, LogOut, LayoutDashboard, 
   Search, Bell, CheckCircle2, Clock, X, Edit, Upload, ExternalLink,
   GraduationCap, Award, MapPin, Calendar, Menu, Mail, 
-  ShieldCheck, FileCode, CheckCircle, ChevronRight, Bookmark
+  ShieldCheck, FileCode, CheckCircle, ChevronRight, Bookmark, Download
 } from 'lucide-react';
 import CandidateDashboardSkeleton from './CandidateDashboardSkeleton';
+import { api } from '../utils/api';
 
 export default function CandidateDashboard() {
   const navigate = useNavigate();
@@ -199,7 +200,7 @@ export default function CandidateDashboard() {
               {activeTab === 'Applications' && <ApplicationsModule />}
               {activeTab === 'Jobs' && <JobsModule />}
               {activeTab === 'Messages' && <MessagesModule />}
-              {activeTab === 'Documents' && <DocumentsModule />}
+              {activeTab === 'Documents' && <DocumentsModule candidate={candidate} />}
               {activeTab === 'Profile' && <ProfileModule candidate={candidate} />}
               {activeTab === 'Settings' && <SettingsModule />}
             </motion.div>
@@ -452,5 +453,163 @@ function ProfileField({ label, val }) {
 /* ── Placeholder Modules ─────────────────────────────────── */
 function JobsModule() { return <div style={{ padding: 40, textAlign: 'center', background: 'white', borderRadius: 24, border: '1px solid #E2E8F0' }}><Search size={48} color="#CBD5E1" /><h3 style={{ marginTop: 20 }}>Explore Opportunities</h3><p style={{ color: '#64748B' }}>Personalized job recommendations coming soon.</p></div>; }
 function MessagesModule() { return <div style={{ padding: 40, textAlign: 'center', background: 'white', borderRadius: 24, border: '1px solid #E2E8F0' }}><Mail size={48} color="#CBD5E1" /><h3 style={{ marginTop: 20 }}>Inbox</h3><p style={{ color: '#64748B' }}>Connect with HR and Hiring Managers directly here.</p></div>; }
-function DocumentsModule() { return <div style={{ padding: 40, textAlign: 'center', background: 'white', borderRadius: 24, border: '1px solid #E2E8F0' }}><FileText size={48} color="#CBD5E1" /><h3 style={{ marginTop: 20 }}>Document Vault</h3><p style={{ color: '#64748B' }}>Securely store your certifications, IDs and payslips.</p></div>; }
+function DocumentsModule({ candidate }) {
+  const [docs, setDocs] = useState([]);
+  const [notifications, setNotifications] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [submittingId, setSubmittingId] = useState(null);
+  const [notesMap, setNotesMap] = useState({});
+  const [fileMap, setFileMap] = useState({});
+
+  const loadDocs = async () => {
+    if (!candidate?.email) { setLoading(false); return; }
+    setLoading(true);
+    try {
+      const [docList, notifList] = await Promise.all([
+        api.getCandidateDocuments(candidate.email).catch(() => []),
+        api.getCandidateNotifications(candidate.email).catch(() => []),
+      ]);
+      setDocs(Array.isArray(docList) ? docList : []);
+      setNotifications(Array.isArray(notifList) ? notifList : []);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadDocs();
+  }, [candidate?.email]);
+
+  const handleStatusUpdate = async (assignmentId, status) => {
+    try {
+      await api.updateAssignmentStatus(assignmentId, { status, actor: candidate?.email || 'Candidate' });
+      setDocs(prev => prev.map(d => d.id === assignmentId ? { ...d, status } : d));
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  const handleSubmit = async (assignmentId) => {
+    setSubmittingId(assignmentId);
+    try {
+      const fd = new FormData();
+      fd.append('candidateEmail', candidate?.email || '');
+      fd.append('notes', notesMap[assignmentId] || '');
+      if (fileMap[assignmentId]) fd.append('file', fileMap[assignmentId]);
+      await api.submitCandidateDocument(assignmentId, fd, candidate?.email || '');
+      await loadDocs();
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setSubmittingId(null);
+    }
+  };
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+      {notifications.filter(n => !n.isRead).length > 0 && (
+        <div style={{ background: '#EEF2FF', border: '1px solid #C7D2FE', borderRadius: 16, padding: 16 }}>
+          <div style={{ fontWeight: 800, fontSize: 13, color: '#4338CA', marginBottom: 8 }}>
+            Document Notifications ({notifications.filter(n => !n.isRead).length})
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            {notifications.filter(n => !n.isRead).slice(0, 5).map(n => (
+              <div key={n.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13, color: '#1E293B' }}>
+                <span><strong>{n.title}:</strong> {n.message}</span>
+                <button
+                  onClick={() => api.markNotificationRead(n.id).then(() => setNotifications(prev => prev.map(x => x.id === n.id ? { ...x, isRead: 1 } : x)))}
+                  style={{ background: 'none', border: 'none', color: '#4F46E5', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
+                >
+                  Mark Read
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div style={{ background: 'white', borderRadius: 24, border: '1px solid #E2E8F0', padding: 28 }}>
+        <h3 style={{ margin: '0 0 6px 0', fontSize: 20, fontWeight: 900, color: '#1E293B' }}>My Assigned Documents</h3>
+        <p style={{ margin: '0 0 20px 0', fontSize: 13, color: '#64748B' }}>Documents assigned to your applications by Klanvision HR.</p>
+
+        {loading ? (
+          <div style={{ padding: 32, textAlign: 'center', color: '#64748B' }}>Loading documents...</div>
+        ) : docs.length === 0 ? (
+          <div style={{ padding: 40, textAlign: 'center', color: '#64748B' }}>
+            <FileText size={40} color="#CBD5E1" />
+            <p style={{ marginTop: 12 }}>No documents assigned to your applications yet.</p>
+          </div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            {docs.map(doc => (
+              <div key={doc.id} style={{ padding: 18, borderRadius: 16, border: '1px solid #E2E8F0', background: '#F8FAFC', display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 10 }}>
+                  <div>
+                    <div style={{ fontWeight: 800, fontSize: 15, color: '#1E293B' }}>
+                      {doc.documentTitle} <span style={{ fontSize: 12, color: '#4F46E5' }}>(v{doc.documentVersion})</span>
+                    </div>
+                    <div style={{ fontSize: 12, color: '#64748B', marginTop: 3 }}>
+                      {doc.categoryName} • Role: {doc.appliedRole} • Assigned: {doc.assignedDate || '—'}{doc.dueDate ? ` • Due: ${doc.dueDate}` : ''}
+                    </div>
+                    {doc.instructions && <div style={{ fontSize: 13, color: '#334155', marginTop: 6 }}>{doc.instructions}</div>}
+                    {doc.reviewNotes && <div style={{ fontSize: 12, color: '#059669', marginTop: 4 }}>Review Notes: {doc.reviewNotes}</div>}
+                  </div>
+                  <span style={{ padding: '4px 10px', borderRadius: 6, fontSize: 11, fontWeight: 800, background: '#E0E7FF', color: '#4338CA' }}>
+                    {doc.status}
+                  </span>
+                </div>
+
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                  {doc.fileName && (
+                    <a
+                      href={api.getDocumentDownloadUrl(doc.documentId, doc.documentVersion)}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => handleStatusUpdate(doc.id, 'Downloaded')}
+                      style={{ padding: '7px 12px', borderRadius: 8, background: '#4F46E5', color: 'white', fontSize: 12, fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                    >
+                      <Download size={13} /> Download ({doc.fileName})
+                    </a>
+                  )}
+                  {['Assigned', 'Delivered', 'Viewed', 'Downloaded'].includes(doc.status) && (
+                    <button
+                      onClick={() => handleStatusUpdate(doc.id, 'Acknowledged')}
+                      style={{ padding: '7px 12px', borderRadius: 8, border: '1px solid #CBD5E1', background: 'white', color: '#1E293B', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
+                    >
+                      Acknowledge
+                    </button>
+                  )}
+                </div>
+
+                {doc.status !== 'Approved' && (
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', paddingTop: 10, borderTop: '1px solid #E2E8F0' }}>
+                    <input
+                      type="file"
+                      onChange={(e) => setFileMap(p => ({ ...p, [doc.id]: e.target.files?.[0] || null }))}
+                      style={{ fontSize: 12 }}
+                    />
+                    <input
+                      type="text"
+                      placeholder="Submission notes..."
+                      value={notesMap[doc.id] || ''}
+                      onChange={(e) => setNotesMap(p => ({ ...p, [doc.id]: e.target.value }))}
+                      style={{ flex: 1, minWidth: 160, padding: '6px 10px', borderRadius: 8, border: '1px solid #CBD5E1', fontSize: 12 }}
+                    />
+                    <button
+                      onClick={() => handleSubmit(doc.id)}
+                      disabled={submittingId === doc.id}
+                      style={{ padding: '7px 14px', borderRadius: 8, border: 'none', background: '#10B981', color: 'white', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
+                    >
+                      {submittingId === doc.id ? 'Submitting...' : 'Submit Document'}
+                    </button>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 function SettingsModule() { return <div style={{ padding: 40, textAlign: 'center', background: 'white', borderRadius: 24, border: '1px solid #E2E8F0' }}><Settings size={48} color="#CBD5E1" /><h3 style={{ marginTop: 20 }}>Account Security</h3><p style={{ color: '#64748B' }}>Manage your password, 2FA and privacy settings.</p></div>; }

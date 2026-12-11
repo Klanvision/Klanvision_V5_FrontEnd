@@ -65,8 +65,7 @@ const jobListings = [
     location: "Remote / On-site",
     description: "Learn fundamentals of network security, penetration testing, vulnerability assessment, and ethical hacking methodologies.",
     icon: <ShieldCheck size={24} />,
-    color: "#EF4444",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#EF4444"
   },
   {
     id: 8,
@@ -75,8 +74,7 @@ const jobListings = [
     location: "Remote",
     description: "Explore sensor integration, microcontroller programming, IoT protocols, and building connected smart systems.",
     icon: <Cpu size={24} />,
-    color: "#10B981",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#10B981"
   },
   {
     id: 9,
@@ -85,8 +83,7 @@ const jobListings = [
     location: "Remote",
     description: "Gain hands-on experience in software design patterns, system architectures, and core software development cycles.",
     icon: <Code2 size={24} />,
-    color: "#3B82F6",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#3B82F6"
   },
   {
     id: 10,
@@ -95,8 +92,7 @@ const jobListings = [
     location: "Remote",
     description: "Design firmware, program microcontrollers, and work with low-level interfaces and real-time operating systems.",
     icon: <Cpu size={24} />,
-    color: "#EC4899",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#EC4899"
   },
   {
     id: 11,
@@ -105,8 +101,7 @@ const jobListings = [
     location: "Remote",
     description: "Delve into digital system design, HDL modeling (Verilog/VHDL), and IC design methodologies.",
     icon: <Layers size={24} />,
-    color: "#8B5CF6",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#8B5CF6"
   },
   {
     id: 12,
@@ -115,8 +110,7 @@ const jobListings = [
     location: "Remote",
     description: "Master relational database management, complex queries optimization, database design, and indexing.",
     icon: <Database size={24} />,
-    color: "#F59E0B",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#F59E0B"
   },
   {
     id: 13,
@@ -125,8 +119,7 @@ const jobListings = [
     location: "Remote",
     description: "Build interactive business intelligence dashboards, perform data transformation (Power Query), and analyze data models.",
     icon: <BarChart size={24} />,
-    color: "#FACC15",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#FACC15"
   },
   {
     id: 14,
@@ -135,8 +128,7 @@ const jobListings = [
     location: "Remote",
     description: "Learn cloud deployment architectures, serverless computing, virtual networks, and managing AWS/Azure infrastructures.",
     icon: <Cloud size={24} />,
-    color: "#06B6D4",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#06B6D4"
   },
   {
     id: 15,
@@ -145,8 +137,7 @@ const jobListings = [
     location: "Remote",
     description: "Explore decentralized ledger technologies, smart contracts development, consensus protocols, and Web3 applications.",
     icon: <Share2 size={24} />,
-    color: "#F97316",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#F97316"
   },
   {
     id: 16,
@@ -155,8 +146,7 @@ const jobListings = [
     location: "Remote",
     description: "Practice continuous integration and continuous deployment (CI/CD), containerization with Docker, and Kubernetes orchestration.",
     icon: <RefreshCw size={24} />,
-    color: "#EF4444",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#EF4444"
   },
   {
     id: 17,
@@ -165,8 +155,7 @@ const jobListings = [
     location: "Remote",
     description: "Understand software quality assurance, manual testing strategies, bug reporting, and lifecycle processes.",
     icon: <FileCheck size={24} />,
-    color: "#10B981",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#10B981"
   },
   {
     id: 18,
@@ -175,8 +164,7 @@ const jobListings = [
     location: "Remote",
     description: "Develop automated testing scripts using Selenium, Playwright, or Cypress to validate modern web applications.",
     icon: <Terminal size={24} />,
-    color: "#3B82F6",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#3B82F6"
   },
   {
     id: 19,
@@ -185,8 +173,7 @@ const jobListings = [
     location: "Remote",
     description: "Work with distributed data processing systems like Hadoop and Spark to process and analyze massive datasets.",
     icon: <Database size={24} />,
-    color: "#8B5CF6",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#8B5CF6"
   },
   {
     id: 20,
@@ -195,8 +182,7 @@ const jobListings = [
     location: "Remote",
     description: "Master the foundations of computer science, memory management, pointers, and low-level data structures.",
     icon: <Code2 size={24} />,
-    color: "#EC4899",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#EC4899"
   },
   {
     id: 21,
@@ -205,8 +191,7 @@ const jobListings = [
     location: "Remote",
     description: "Explore object-oriented programming concepts, STL container designs, and high-performance application development.",
     icon: <Code2 size={24} />,
-    color: "#F59E0B",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#F59E0B"
   },
   {
     id: 22,
@@ -215,8 +200,7 @@ const jobListings = [
     location: "Remote",
     description: "Learn SEO optimization, content strategies, campaign analytics, and social media marketing concepts.",
     icon: <TrendingUp size={24} />,
-    color: "#06B6D4",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#06B6D4"
   },
   {
     id: 23,
@@ -225,8 +209,7 @@ const jobListings = [
     location: "Remote",
     description: "Analyze raw datasets, implement machine learning models, and communicate insights with mathematical precision.",
     icon: <Database size={24} />,
-    color: "#F97316",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#F97316"
   },
   {
     id: 24,
@@ -235,8 +218,7 @@ const jobListings = [
     location: "Remote",
     description: "Build robust native Android applications using Kotlin, Java, and modern Android SDK components.",
     icon: <Smartphone size={24} />,
-    color: "#10B981",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#10B981"
   },
   {
     id: 25,
@@ -245,8 +227,7 @@ const jobListings = [
     location: "Remote",
     description: "Craft responsive and interactive web interfaces using modern HTML, CSS, JavaScript, and user-centric layouts.",
     icon: <Monitor size={24} />,
-    color: "#3B82F6",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#3B82F6"
   },
   {
     id: 26,
@@ -255,8 +236,7 @@ const jobListings = [
     location: "Remote",
     description: "Develop scripts, automate tasks, build web scrapers, and explore library integrations in Python.",
     icon: <Code2 size={24} />,
-    color: "#8B5CF6",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#8B5CF6"
   },
   {
     id: 27,
@@ -265,8 +245,7 @@ const jobListings = [
     location: "Remote",
     description: "Understand enterprise application development, OOP principles, and build cross-platform applications.",
     icon: <Code2 size={24} />,
-    color: "#EC4899",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#EC4899"
   },
   {
     id: 28,
@@ -275,8 +254,7 @@ const jobListings = [
     location: "Remote",
     description: "Design predictive models, train supervised and unsupervised algorithms, and perform feature engineering.",
     icon: <Cpu size={24} />,
-    color: "#F59E0B",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#F59E0B"
   },
   {
     id: 29,
@@ -285,8 +263,7 @@ const jobListings = [
     location: "Remote",
     description: "Explore neural networks, deep learning frameworks, natural language processing, and advanced cognitive systems.",
     icon: <Cpu size={24} />,
-    color: "#06B6D4",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#06B6D4"
   },
   {
     id: 30,
@@ -295,8 +272,7 @@ const jobListings = [
     location: "Remote",
     description: "Design user personas, wireframes, high-fidelity prototypes, and perform usability testing strategies.",
     icon: <Palette size={24} />,
-    color: "#F97316",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#F97316"
   },
   {
     id: 31,
@@ -305,8 +281,7 @@ const jobListings = [
     location: "Remote",
     description: "Interpret complex data patterns, build descriptive dashboards, and clean data for business decision making.",
     icon: <BarChart size={24} />,
-    color: "#EF4444",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#EF4444"
   },
   {
     id: 32,
@@ -315,8 +290,7 @@ const jobListings = [
     location: "Remote",
     description: "Build component-driven single page applications (SPAs) with state management, hooks, and routing.",
     icon: <Code2 size={24} />,
-    color: "#3B82F6",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#3B82F6"
   },
   {
     id: 33,
@@ -325,8 +299,7 @@ const jobListings = [
     location: "Remote",
     description: "Deliver end-to-end applications using MongoDB, Express.js, React.js, and Node.js.",
     icon: <Code2 size={24} />,
-    color: "#10B981",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#10B981"
   },
   {
     id: 34,
@@ -335,8 +308,7 @@ const jobListings = [
     location: "Remote",
     description: "Build secure, enterprise-grade backend APIs and web applications using C# and ASP.NET Core framework.",
     icon: <Code2 size={24} />,
-    color: "#8B5CF6",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#8B5CF6"
   },
   {
     id: 35,
@@ -345,8 +317,7 @@ const jobListings = [
     location: "Remote",
     description: "Bridge UI mockups and web code by translating high-fidelity Figma components into structured HTML/CSS.",
     icon: <PenTool size={24} />,
-    color: "#EC4899",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#EC4899"
   },
   {
     id: 36,
@@ -355,8 +326,7 @@ const jobListings = [
     location: "Remote",
     description: "Design and prototype mobile application layouts, user flows, and transitions using advanced Figma components.",
     icon: <Smartphone size={24} />,
-    color: "#F59E0B",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#F59E0B"
   },
   {
     id: 37,
@@ -365,8 +335,7 @@ const jobListings = [
     location: "Remote",
     description: "Take ownership of frontend UI, server architecture, database modeling, and api endpoints connection.",
     icon: <Code2 size={24} />,
-    color: "#06B6D4",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#06B6D4"
   },
   {
     id: 38,
@@ -375,8 +344,7 @@ const jobListings = [
     location: "Remote",
     description: "Build reliable and scalable server architectures, handle request routing, security authorization, and data storage.",
     icon: <Server size={24} />,
-    color: "#F97316",
-    redirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfFmCcUpYHsZJ4SYIChNPlBnVNJZVnCS2bSJSZaqHCNPbTIPQ/viewform"
+    color: "#F97316"
   }
 ];
 
@@ -557,9 +525,7 @@ export default function CareersPage() {
                 </p>
 
                 <motion.a
-                  href={job.redirectUrl || `/apply?job=${encodeURIComponent(job.title)}`}
-                  target={job.redirectUrl ? "_blank" : "_self"}
-                  rel={job.redirectUrl ? "noopener noreferrer" : undefined}
+                  href={`/apply?job=${encodeURIComponent(job.title)}&type=${encodeURIComponent(job.type)}`}
                   style={{
                     display: 'flex', alignItems: 'center', gap: 8,
                     color: job.color, fontWeight: 700, fontSize: 14,
